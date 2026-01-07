@@ -1,0 +1,36 @@
+
+***
+
+### Resumen Técnico del Valor en Riesgo (VaR) para Sistemas RAG
+
+#### 1. Definición y Fundamentos
+El **Valor en Riesgo (VaR)** es una medida estadística que cuantifica la **pérdida potencial máxima** de una cartera en un **horizonte temporal ($h$)** y con una **probabilidad determinada ($p$)**. Técnicamente, representa un **percentil** de la distribución de probabilidad prevista para las variaciones del valor de mercado de los activos. Puede expresarse en términos de rentabilidades o en términos nominales (Pérdidas y Ganancias o P&L). El VaR responde a la pregunta: "¿Cuál es la caída en el valor que será sobrepasada solo con una probabilidad del $p$%?".
+
+#### 2. Metodologías de Cálculo
+Existen tres enfoques principales descritos en las fuentes:
+*   **Método Paramétrico (Lineal):** Supone que las rentabilidades siguen una distribución específica (comúnmente la **Normal multivariante**) y que la cartera es una función lineal de los factores de riesgo. Es analíticamente tratable pero no captura bien las "colas pesadas" o carteras con opciones.
+*   **Simulación Histórica:** Utiliza datos pasados para estimar el VaR sin suponer una distribución de probabilidad específica. Su premisa es que todas las variaciones futuras posibles ya han sido observadas en el pasado.
+*   **Simulación de Monte Carlo:** Genera trayectorias futuras aleatorias basadas en modelos estocásticos. Es el método más potente para carteras no lineales y activos con pagos dependientes de la trayectoria (*path-dependent*), aunque es computacionalmente intensivo.
+
+#### 3. Parámetros y Ajustes Críticos
+*   **Horizonte de Riesgo:** Depende de la liquidez de los activos; bancos suelen usar un día para tesorería o 10 días para capital regulatorio (Basilea II), mientras que para riesgo de crédito u operacional se puede usar un año.
+*   **Ajuste por Descuento:** En horizontes largos, es fundamental utilizar el **valor presente** de la cartera, actualizando los flujos futuros mediante factores de descuento (como el LIBOR) para considerar el valor temporal del dinero.
+*   **Extrapolación Temporal:** Bajo independencia temporal (regla de la raíz cuadrada), el VaR a $h$ días se estima multiplicando el VaR diario por $\sqrt{h}$. Si existe autocorrelación, esta regla requiere correcciones.
+
+#### 4. VaR de Cartera y Gestión de Riesgos
+*   **Diversificación:** El VaR de una cartera suele ser inferior a la suma de los VaR individuales de sus activos, a menos que haya una correlación perfecta positiva.
+*   **Descomposición del Riesgo:**
+    *   **VaR Marginal:** Mide la sensibilidad del VaR total ante cambios en las ponderaciones de los activos.
+    *   **VaR Incremental:** Evalúa el impacto total sobre el riesgo de una nueva transacción específica.
+    *   **VaR por Componentes:** Una descomposición aditiva donde la suma de las contribuciones de cada activo iguala al VaR total (exacto en modelos lineales).
+
+#### 5. Limitaciones y Medidas Coherentes
+El VaR presenta dos fallas teóricas principales: no informa sobre la **magnitud de la pérdida** si se supera el umbral y **incumple la propiedad de subaditividad** (el riesgo conjunto puede parecer mayor que la suma de las partes en ciertos casos no normales). 
+Como solución, se utiliza el **VaR Condicional (CVaR)** o **Expected Shortfall (ES)**, que mide la pérdida promedio esperada dado que se ha superado el VaR. El ES es una **medida coherente de riesgo** porque cumple con la subaditividad, homogeneidad, monotonía e invarianza por traslación.
+
+#### 6. Validación (Backtesting)
+Para validar un modelo de VaR, se comparan las pérdidas reales con las estimaciones. Se define una **excepción** cuando la pérdida real supera el VaR estimado. Basilea establece zonas (verde, amarilla, roja) según el número de excepciones anuales; un modelo con más de 10 excepciones se considera fallido.
+
+***
+
+**Metáfora para el sistema RAG:** Podemos entender el **VaR** como el **ancla** de un barco que nos dice qué tan fuerte debe ser la cadena para resistir el 99% de las mareas. Sin embargo, el **Expected Shortfall (CVaR)** es el **manual de supervivencia** que nos indica qué hacer y qué tan profundo nos hundiremos si llega el tsunami extremo que la cadena no pudo soportar.
