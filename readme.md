@@ -13,6 +13,8 @@ Memoria conversacional por sesión (chat_id)
 El sistema permite realizar preguntas conceptuales sobre finanzas (por ejemplo VaR, modelos financieros, econometría) utilizando recuperación semántica sobre documentos propios y manteniendo contexto conversacional.
 
 ## 2. Arquitectura general
+
+```text
 Diagrama lógico (descriptivo)
 Usuario
   │
@@ -30,7 +32,10 @@ ChatbotServiceV2Finance
   ├── Prompt / Chain (LangChain)
   └── LLM (OpenAI)
 
+```
+
 ## 3. Componentes requeridos (según consigna)
+
 🔗 Chains
 
 Se utilizan chains de LangChain para:
@@ -101,7 +106,9 @@ Archivo:
 
 models/configOpenAI.py
 
-4. Estructura del repositorio
+## 4. Estructura del repositorio
+
+```text
 cursoGenAIUcema/
 │
 ├── data_tp_ucema/
@@ -121,13 +128,15 @@ cursoGenAIUcema/
 │   │   └── test_retrieval.py        # Test de recuperación
 │   │
 │   └── models/
-│       └── configOpenAI.py          # Configuración OpenAI
+│       └── configOpenAI.py          # Configuración OpenAI (test)
 │
 ├── requirements.txt
 ├── README.md
 └── .env (no versionado)
 
-5. Dependencias
+```
+
+## 5. Dependencias
 
 Las dependencias principales se encuentran en requirements.txt.
 
@@ -135,7 +144,7 @@ Instalación:
 
 pip install -r requirements.txt
 
-6. Configuración de entorno
+## 6. Configuración de entorno
 
 Crear archivo .env en la raíz del proyecto:
 
@@ -144,8 +153,9 @@ OPENAI_API_KEY=sk-xxxxxxxxxxxxxxxx
 
 La clave es cargada automáticamente mediante load_dotenv().
 
-7. Construcción del vector store (RAG)
-7.1 Ingesta de documentos
+## 7. Construcción del vector store (RAG)
+
+### 7.1 Ingesta de documentos
 
 Los documentos fuente se colocan en:
 
@@ -156,9 +166,6 @@ Ejecución de la ingesta:
 
 python data_tp_ucema/scripts/ingesta_rag.py
 
-
-Esto:
-
 lee los documentos
 
 los divide en chunks
@@ -167,7 +174,7 @@ genera embeddings
 
 persiste el vector store en chroma_data
 
-7.2 Persistencia
+### 7.2 Persistencia
 
 ChromaDB se ejecuta en modo persistente
 
@@ -175,7 +182,7 @@ La base se reutiliza entre ejecuciones
 
 No es necesario re-ingestar para cada arranque del chatbot
 
-8. Ejecución del chatbot (FastAPI)
+## 8. Ejecución del chatbot (FastAPI)
 
 Desde la raíz del proyecto:
 
@@ -214,17 +221,22 @@ Clonar el repositorio:
 git clone https://github.com/gusper01/llm-chatbot-TP.git
 cd llm-chatbot-TP
 ```
+
 Crear un entorno conda virtual
+
 ```bash 
 conda create -n llm-chatbot python=3.10
-
 ```
+
 Activar entorno conda
+
 ```bash 
 conda activate llm-chatbot
 
 ```
+
 Instalar dependencias
+
 ```bash 
 pip install -r requirements.txt
 
